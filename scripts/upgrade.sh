@@ -4,6 +4,7 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="$(realpath -m -- "${ENV_FILE:-$ROOT_DIR/.env}")"
 COMPOSE_FILE="$ROOT_DIR/infra/docker/docker-compose.yml"
+LLAMA_COMPOSE_FILE="$ROOT_DIR/infra/docker/docker-compose.llamacpp.yml"
 PYTHON_BIN="python3"
 if [[ -x "$ROOT_DIR/.venv/bin/python" ]]; then
   PYTHON_BIN="$ROOT_DIR/.venv/bin/python"
@@ -24,8 +25,13 @@ export APP_ENV_FILE="$(realpath -- "$ENV_FILE")"
 STACK_NAME="${STACK_NAME:-bormostats}"
 BACKEND_TLS_HOST_PORT="${BACKEND_TLS_HOST_PORT:-18443}"
 
+COMPOSE_FILES=(-f "$COMPOSE_FILE")
+if [[ -n "${LLAMA_CPP_URL:-}" && -f "$LLAMA_COMPOSE_FILE" ]] && docker network inspect vibe-coding_default >/dev/null 2>&1; then
+  COMPOSE_FILES+=(-f "$LLAMA_COMPOSE_FILE")
+fi
+
 compose_cmd() {
-  docker compose --project-name "$STACK_NAME" --env-file "$ENV_FILE" -f "$COMPOSE_FILE" "$@"
+  docker compose --project-name "$STACK_NAME" --env-file "$ENV_FILE" "${COMPOSE_FILES[@]}" "$@"
 }
 
 echo "[1/6] Validating environment configuration..."

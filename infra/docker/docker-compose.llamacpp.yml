@@ -1,23 +1,12 @@
 services:
   backend:
-    environment:
-      # Avoid DNS collision with vibe_redis (alias "redis") on vibe-coding_default
-      - REDIS_URL=redis://${STACK_NAME:-bormostats}-redis-1:6379/0
-      - CH_HOST=clickhouse
-    networks:
-      - ops
-      - private
-      - vibe-coding_default
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
   worker:
-    environment:
-      - REDIS_URL=redis://${STACK_NAME:-bormostats}-redis-1:6379/0
-      - CH_HOST=clickhouse
-    networks:
-      - ops
-      - private
-      - vibe-coding_default
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
 
-networks:
-  vibe-coding_default:
-    external: true
+  beat:
+    extra_hosts:
+      - "host.docker.internal:host-gateway"

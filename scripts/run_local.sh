@@ -5,6 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 ENV_FILE="$(realpath -m -- "${ENV_FILE:-$ROOT_DIR/.env}")"
 export ENV_FILE
 COMPOSE_FILE="$ROOT_DIR/infra/docker/docker-compose.yml"
+LLAMA_COMPOSE_FILE="$ROOT_DIR/infra/docker/docker-compose.llamacpp.yml"
 PYTHON_BIN="python3"
 if [[ -x "$ROOT_DIR/.venv/bin/python" ]]; then
   PYTHON_BIN="$ROOT_DIR/.venv/bin/python"
@@ -22,20 +23,25 @@ source "$ENV_FILE"
 set +a
 export APP_ENV_FILE="$(realpath -- "$ENV_FILE")"
 
+COMPOSE_FILES=(-f "$COMPOSE_FILE")
+if [[ -n "${LLAMA_CPP_URL:-}" && -f "$LLAMA_COMPOSE_FILE" ]] && docker network inspect vibe-coding_default >/dev/null 2>&1; then
+  COMPOSE_FILES+=(-f "$LLAMA_COMPOSE_FILE")
+fi
+
 if command -v "$PYTHON_BIN" >/dev/null 2>&1 && "$PYTHON_BIN" -c "import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)" >/dev/null 2>&1; then
   "$PYTHON_BIN" "$ROOT_DIR/scripts/check_tokens.py" --skip-api
 else
   docker compose \
     --project-name "${STACK_NAME:-bormostats}" \
     --env-file "$ENV_FILE" \
-    -f "$COMPOSE_FILE" \
+    "${COMPOSE_FILES[@]}" \
     run --rm --no-deps backend python /app/scripts/check_tokens.py --skip-api
 fi
 
 # An initialized .env can still belong to a new stack (make init; make up).
 # Inspect only this project's database container; bootstrap is the first-run path.
 DB_CONTAINER="$(docker compose --project-name "${STACK_NAME:-bormostats}" \
-  --env-file "$ENV_FILE" -f "$COMPOSE_FILE" ps --all --quiet clickhouse)"
+  --env-file "$ENV_FILE" "${COMPOSE_FILES[@]}" ps --all --quiet clickhouse)"
 if [[ -z "$DB_CONTAINER" ]]; then
   exec bash "$ROOT_DIR/scripts/bootstrap.sh"
 fi
@@ -48,7 +54,7 @@ echo "Starting BormoStats..."
 docker compose \
   --project-name "${STACK_NAME:-bormostats}" \
   --env-file "$ENV_FILE" \
-  -f "$COMPOSE_FILE" \
+  "${COMPOSE_FILES[@]}" \
   up -d --build
 
 echo ""
