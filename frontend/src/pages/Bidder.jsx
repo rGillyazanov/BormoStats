@@ -119,9 +119,9 @@ export default function Bidder() {
       {accounts.length > 1 && (
         <div data-tour="accounts" className="flex gap-2">
           <select
+            aria-label={t("common.account")}
             value={accountFilter}
             onChange={(e) => setAccountFilter(e.target.value)}
-            className="px-3 py-1.5 rounded-lg border border-[var(--color-outline-variant)] bg-[var(--color-surface)] text-sm"
           >
             <option value="">{t("filters.all")}</option>
             {accounts.map((a) => (

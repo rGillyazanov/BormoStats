@@ -37,7 +37,7 @@ const buttonClass =
   "inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-[var(--color-outline-variant)] text-sm font-medium hover:bg-[var(--color-surface-container)] disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]";
 const primaryClass =
   "inline-flex items-center gap-1 px-4 py-1.5 rounded-full bg-[var(--color-primary)] text-white text-sm font-medium disabled:opacity-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]";
-const selectClass =
+const searchClass =
   "px-2.5 py-1.5 rounded-lg bg-[var(--color-surface)] border border-[var(--color-outline-variant)] text-sm text-[var(--color-on-surface)] focus:outline-none focus:border-[var(--color-primary)]";
 
 function TabButton({ active, onClick, children }) {
@@ -226,7 +226,7 @@ function ReviewList({ summary, onChanged }) {
       <div data-tour="filters" className="flex flex-wrap items-end gap-3 p-3 rounded-xl border border-[var(--color-outline-variant)] bg-[var(--color-surface-container-low)]">
         <label className="flex flex-col gap-1 text-xs font-semibold text-[var(--color-on-surface-variant)]">
           Статус
-          <select value={filters.status} onChange={set("status")} className={selectClass}>
+          <select value={filters.status} onChange={set("status")}>
             <option value="unanswered">Без ответа</option>
             <option value="answered">С ответом</option>
             <option value="all">Все</option>
@@ -234,7 +234,7 @@ function ReviewList({ summary, onChanged }) {
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold text-[var(--color-on-surface-variant)]">
           Текст
-          <select value={filters.has_text} onChange={set("has_text")} className={selectClass}>
+          <select value={filters.has_text} onChange={set("has_text")}>
             <option value="true">С текстом ({numberFmt(summary?.unanswered_with_text || 0)} без ответа)</option>
             <option value="false">Только оценка ({numberFmt(summary?.unanswered_without_text || 0)} без ответа)</option>
             <option value="">Все</option>
@@ -242,14 +242,14 @@ function ReviewList({ summary, onChanged }) {
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold text-[var(--color-on-surface-variant)]">
           Оценка
-          <select value={filters.rating} onChange={set("rating")} className={selectClass}>
+          <select value={filters.rating} onChange={set("rating")}>
             <option value="">Все</option>
             {RATINGS.map((r) => <option key={r} value={r}>{"★".repeat(r)}</option>)}
           </select>
         </label>
         <label className="flex flex-col gap-1 text-xs font-semibold text-[var(--color-on-surface-variant)] flex-1 min-w-[180px]">
           Поиск
-          <input type="search" value={filters.q} onChange={set("q")} placeholder="Артикул, товар или слово из отзыва" className={selectClass} />
+          <input type="search" value={filters.q} onChange={set("q")} placeholder="Артикул, товар или слово из отзыва" className={searchClass} />
         </label>
       </div>
 
@@ -421,7 +421,7 @@ function AutoReplies({ summary }) {
                       value={settings.modes?.[String(r)] || "off"}
                       disabled={busy}
                       onChange={(e) => save({ ...settings, modes: { ...settings.modes, [String(r)]: e.target.value } })}
-                      className={selectClass}
+                      className="select-compact"
                     >
                       {Object.entries(MODE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                     </select>
@@ -434,7 +434,7 @@ function AutoReplies({ summary }) {
                       onChange={(e) =>
                         save({ ...settings, text_modes: { ...settings.text_modes, [String(r)]: e.target.value } })
                       }
-                      className={`${selectClass} disabled:opacity-50`}
+                      className="select-compact"
                     >
                       {Object.entries(MODE_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                     </select>

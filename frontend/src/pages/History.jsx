@@ -84,17 +84,17 @@ export default function History() {
       <section className="md3-card-elevated p-4 space-y-3">
         <p className="text-sm text-[var(--color-on-surface-variant)]">{t("history.intro")}</p>
         <div className="flex flex-wrap gap-3 items-end">
-          <label data-tour="repo" className="flex flex-col gap-1 text-xs">
+          <label data-tour="repo" className="flex flex-col gap-1 text-xs min-w-40 max-w-full">
             {t("history.dataset")}
-            <select className={inputClass} value={repo} onChange={(e) => setRepo(e.target.value)}>
+            <select className="w-full" value={repo} onChange={(e) => setRepo(e.target.value)}>
               {repoNames.map((name) => (
                 <option key={name} value={name}>{t(`history.repos.${name}`) === `history.repos.${name}` ? name : t(`history.repos.${name}`)}</option>
               ))}
             </select>
           </label>
-          <label data-tour="market" className="flex flex-col gap-1 text-xs">
+          <label data-tour="market" className="flex flex-col gap-1 text-xs min-w-40">
             {t("history.marketplace")}
-            <select className={inputClass} value={marketplace} onChange={(e) => setMarketplace(e.target.value)}>
+            <select value={marketplace} onChange={(e) => setMarketplace(e.target.value)}>
               <option value="">{t("common.all")}</option>
               <option value="ozon">Ozon</option>
               <option value="wb">WB</option>

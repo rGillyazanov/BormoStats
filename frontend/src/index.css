@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./components/Select.css";
 
 /* Leave room between the list content and its vertical scrollbar. */
 @utility scrollbar-gap-* {

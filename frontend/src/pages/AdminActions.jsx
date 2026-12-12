@@ -70,15 +70,16 @@ export default function AdminActions() {
 
       <div className="md3-card-elevated p-4 space-y-4">
         <div data-tour="action">
-          <label className="block text-xs font-semibold text-[var(--color-on-surface-variant)] mb-1.5">{t("adminActions.action")}</label>
+          <label htmlFor="admin-action" className="block text-xs font-semibold text-[var(--color-on-surface-variant)] mb-1.5">{t("adminActions.action")}</label>
           <select
+            id="admin-action"
             value={selected.id}
             onChange={(e) => {
               const action = ADMIN_ACTIONS.find((a) => a.id === e.target.value) || ADMIN_ACTIONS[0];
               setSelected(action);
               setDays(action.daysDefault || 14);
             }}
-            className="w-full px-3 py-2 rounded-lg bg-[var(--color-surface-container)] border border-[var(--color-outline-variant)] text-sm text-[var(--color-on-surface)] focus:outline-none focus:border-[var(--color-primary)]"
+            className="w-full"
           >
             {ADMIN_ACTIONS.map((a) => (
               <option key={a.id} value={a.id}>{t(`adminActions.actionLabels.${a.id}`)}</option>

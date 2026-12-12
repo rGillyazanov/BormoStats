@@ -215,7 +215,7 @@ function TargetCell({ row, onSave, onFallback, fromFile }) {
             <label data-tour="fallback" className="relative block pt-0.5">
               <span className="sr-only">Пока нет продаж для замера скидки {row.offer_id}</span>
               <select
-                className="max-w-full rounded border border-[var(--color-outline)] bg-[var(--color-surface)] px-1 py-0.5 text-[11px]"
+                className="select-inline"
                 value={fallback.id}
                 title="Что делать, пока скидку маркетплейса не на чем измерить"
                 onChange={(e) => onFallback(row, e.target.value)}

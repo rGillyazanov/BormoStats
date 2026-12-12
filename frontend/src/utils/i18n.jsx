@@ -296,6 +296,7 @@ const ru = {
   pim: {
     title: "Управление товарами",
     products: "Товары", brands: "Бренды", categories: "Категории",
+    parentCategory: "Родительская категория", noParentCategory: "Без родительской категории",
     search: "Поиск по названию или ID",
     noProducts: "Нет товаров в PIM",
     noBrands: "Нет брендов",
@@ -604,6 +605,7 @@ const en = {
   pim: {
     title: "Product Information Management",
     products: "Products", brands: "Brands", categories: "Categories",
+    parentCategory: "Parent category", noParentCategory: "No parent category",
     search: "Search by name or ID",
     noProducts: "No products in PIM",
     noBrands: "No brands",

@@ -143,7 +143,7 @@ export default function Pim() {
                           onChange={(e) => handleDraftChange("description", e.target.value)}
                           placeholder="Description"
                         />
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2">
                           <input
                             className="flex-1 px-2 py-1 rounded border border-[var(--color-outline)] bg-[var(--color-surface)] text-sm"
                             value={draft.seo_keywords || ""}
@@ -151,7 +151,8 @@ export default function Pim() {
                             placeholder="SEO Keywords"
                           />
                           <select
-                            className="px-2 py-1 rounded border border-[var(--color-outline)] bg-[var(--color-surface)] text-sm"
+                            aria-label={t("pim.brands")}
+                            className="select-compact"
                             value={draft.brand_id || ""}
                             onChange={(e) => handleDraftChange("brand_id", e.target.value)}
                           >
@@ -161,7 +162,8 @@ export default function Pim() {
                             ))}
                           </select>
                           <select
-                            className="px-2 py-1 rounded border border-[var(--color-outline)] bg-[var(--color-surface)] text-sm"
+                            aria-label={t("pim.categories")}
+                            className="select-compact"
                             value={draft.category_id || ""}
                             onChange={(e) => handleDraftChange("category_id", e.target.value)}
                           >
@@ -340,11 +342,12 @@ function CategorySection({ categories, setCategories }) {
             placeholder="Category name"
           />
           <select
-            className="w-full px-2 py-1 rounded border border-[var(--color-outline)] bg-[var(--color-surface)] text-sm"
+            className="w-full select-compact"
+            aria-label={t("pim.parentCategory")}
             value={parentId}
             onChange={(e) => setParentId(e.target.value)}
           >
-            <option value="">{t("pim.categories")} (root)...</option>
+            <option value="">{t("pim.noParentCategory")}</option>
             {categories.map((c) => (
               <option key={c.category_id} value={c.category_id}>{c.name}</option>
             ))}

@@ -169,10 +169,30 @@ test("history translates dataset labels and keeps their API identifiers", async 
   await page.goto("#/history");
   const datasets = page.getByRole("combobox", { name: "Данные" });
   await expect(datasets.locator("option")).toHaveText(["Продажи", "Остатки"]);
-  await datasets.selectOption({ label: "Остатки" });
+  await datasets.click();
+  await expect(datasets.getByRole("option", { name: "Остатки" })).toBeVisible();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Escape");
+  await expect(datasets).toHaveValue("sales");
+  await datasets.click();
+  await datasets.getByRole("option", { name: "Остатки" }).click();
   await expect(datasets).toHaveValue("stocks");
   await expect(page.locator("main")).toContainText("0 записей, 0 версий");
   await expect(page.locator("main")).not.toContainText("undefined");
+});
+
+test("Escape closes the month selector before the date range dialog", async ({ page }) => {
+  await mockApi(page);
+  await signInWithKey(page);
+  await page.locator(".date-range-trigger").click();
+  const calendar = page.locator(".date-range-panel");
+  const month = calendar.getByRole("combobox").first();
+  await month.click();
+  await page.keyboard.press("Escape");
+  await expect(calendar).toBeVisible();
+  await expect(month).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(calendar).toHaveCount(0);
 });
 
 test("sign out clears the key and returns to the sign-in form", async ({ page }) => {
