@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import os
 import time
 from datetime import UTC, date, datetime, timedelta
@@ -88,10 +89,10 @@ def sanitize_csv_cell(val: Any) -> Any:
     text = val.lstrip(" \u00a0\ufeff")
     if not text or text[0] not in CSV_TEXT_PREFIXES:
         return val
-    if text[0] in "+-":
+    if text[0] in "+-" and "_" not in text:
         try:
-            float(text)
-            return val
+            if math.isfinite(float(text)):
+                return val
         except ValueError:
             pass
     return f"'{val}"

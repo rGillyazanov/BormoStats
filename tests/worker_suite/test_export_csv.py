@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 from contextlib import nullcontext
+from decimal import Decimal
 from pathlib import Path
 from unittest.mock import Mock
 
@@ -20,9 +21,21 @@ def test_csv_text_prefix_preserves_original_content(prefix: str, padding: str) -
     assert sanitize_csv_cell(escaped) == escaped
 
 
-@pytest.mark.parametrize("value", [None, "", "  ", " Товар", "A-42", " -1.50", "+2e3", -12.5])
+@pytest.mark.parametrize(
+    "value", [None, "", "  ", " Товар", "A-42", " -1.50", "+2e3", -12.5, Decimal("-12.50")]
+)
 def test_csv_keeps_plain_values(value: object) -> None:
     assert sanitize_csv_cell(value) == value
+
+
+@pytest.mark.parametrize(
+    "value",
+    ["+inf", "-inf", "+Infinity", "-Infinity", "+nan", "-nan", "+1_000", "-1_000", "+1e500"],
+)
+def test_csv_neutralizes_non_finite_and_underscore_signed_literals(value: str) -> None:
+    escaped = sanitize_csv_cell(value)
+    assert escaped == "'" + value
+    assert sanitize_csv_cell(escaped) == escaped
 
 
 def test_write_csv_preserves_columns_and_multiline_text(tmp_path: Path) -> None:

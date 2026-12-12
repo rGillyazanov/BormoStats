@@ -44,4 +44,8 @@ description: Учётные записи, разделение организа�
 
 События административного API ищите в `sys_audit_log` по пользователю, организации, маршруту или `X-Request-ID`. Перед включением автоматизации на действующем кабинете проверьте журнал симуляции на одном правиле.
 
+## HTTP-кэширование и заголовки ответов
+
+Ответы backend под `/api/` — включая аналитику, выгрузки CSV и ответы об ошибках (в том числе `429` и `500`) — отдаются с `Cache-Control: no-store` и заголовками безопасности (`X-Content-Type-Options: nosniff`, `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, `X-Request-ID`). Сохраняйте этот заголовок при настройке обратного прокси. Серверный кэш аналитических запросов в Redis и политика кэширования статики `/ui/` при этом не затрагиваются.
+
 [Контракт ролей](https://github.com/Bormotoon/BormoStats/blob/main/docs/authentication.md) · [Правила записи на площадки](https://github.com/Bormotoon/BormoStats/blob/main/docs/marketplace_actions.md)

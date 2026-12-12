@@ -68,9 +68,10 @@ def _write_audit(app: FastAPI, row: dict[str, Any]) -> None:
 
 def apply_response_headers(request: Request, response: Response) -> None:
     """Keep normal responses and errors rendered outside the middleware consistent."""
-    request_id = getattr(request.state, "request_id", None)
-    if request_id:
-        response.headers[REQUEST_ID_HEADER] = request_id
+    request_id = getattr(request.state, "request_id", None) or resolve_request_id(
+        request.headers.get(REQUEST_ID_HEADER)
+    )
+    response.headers[REQUEST_ID_HEADER] = request_id
     response.headers["X-API-Version"] = "1"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["X-Frame-Options"] = "SAMEORIGIN"

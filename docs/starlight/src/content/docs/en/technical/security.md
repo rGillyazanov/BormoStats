@@ -44,4 +44,8 @@ Actual write operations are logged in `sys_marketplace_actions`. After sending a
 
 Look up admin API events in `sys_audit_log` by user, organization, route, or `X-Request-ID`. Before enabling live automation on a production account, validate the simulation log on a single rule first.
 
+## HTTP Caching and Response Headers
+
+Backend responses under `/api/`—including analytics, CSV downloads, and error responses (`429`, `500`, and validation errors)—carry `Cache-Control: no-store` alongside security and correlation headers (`X-Content-Type-Options: nosniff`, `Content-Security-Policy: default-src 'none'; frame-ancestors 'none'`, `X-Request-ID`). Preserve this header when configuring a reverse proxy. Server-side Redis query caching and `/ui/` static asset caching remain unaffected.
+
 [Role contract](https://github.com/Bormotoon/BormoStats/blob/main/docs/authentication.md) · [Marketplace write action rules](https://github.com/Bormotoon/BormoStats/blob/main/docs/marketplace_actions.md)
